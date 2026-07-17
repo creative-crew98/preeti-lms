@@ -120,7 +120,7 @@ export default function Home() {
     <>
       {/* ─────────────────── HERO ─────────────────── */}
       {/* Layout: left text | right portrait with script quote overlaid at bottom-center */}
-      <section className='grain relative overflow-hidden px-25 pb-24 pt-16 lg:px-25 lg:pt-20'>
+      <section className='grain relative overflow-hidden px-6 pb-24 pt-16 lg:px-25 lg:pt-20'>
         <Aura className='left-[-10%] top-[-10%] h-[420px] w-[420px] bg-lilac/40' />
         <Aura className='right-[-8%] top-[10%] h-[360px] w-[360px] bg-gold/20 [animation-delay:2s]' />
 
