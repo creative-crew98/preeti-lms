@@ -1,0 +1,98 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && myRole() == 'admin';
+    }
+
+    function isCoach() {
+      return isSignedIn() && (myRole() == 'admin' || myRole() == 'coach');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Users: each person can read/update their own profile; admins manage everyone.
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) || isAdmin();
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Public catalog content: anyone can read published items, only staff can write.
+    match /courses/{courseId} {
+      allow read: if resource.data.status == 'published' || isCoach();
+      allow write: if isCoach();
+    }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isCoach();
+    }
+
+    match /posts/{id} {
+      allow read: if resource.data.status == 'published' || isCoach();
+      allow write: if isCoach();
+    }
+
+    match /testimonials/{id} {
+      allow read: if true;
+      allow write: if isCoach();
+    }
+
+    match /live_classes/{id} {
+      allow read: if isSignedIn();
+      allow write: if isCoach();
+    }
+
+    // Personal / transactional data — owner or staff only.
+    match /enrollments/{id} {
+      allow read: if isCoach() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isCoach();
+      allow update: if isCoach() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    match /orders/{id} {
+      allow read: if isCoach() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow write: if isCoach();
+    }
+
+    match /certificates/{id} {
+      allow read: if isCoach() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow write: if isCoach();
+    }
+
+    // Staff-only operational collections.
+    match /coupons/{id} {
+      allow read: if isCoach();
+      allow write: if isAdmin();
+    }
+
+    match /email_campaigns/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    match /notifications/{id} {
+      allow read: if isCoach();
+      allow write: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
