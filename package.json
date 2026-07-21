@@ -6,7 +6,6 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-<<<<<<< HEAD
     "lint": "eslint",
     "create-admin": "tsx scripts/create-admin.ts"
   },
@@ -15,21 +14,12 @@
     "date-fns": "^4.4.0",
     "firebase": "^12.16.0",
     "firebase-admin": "^14.2.0",
-=======
-    "lint": "eslint"
-  },
-  "dependencies": {
->>>>>>> 22918897f8ce1373fca549a2a4ac670948499a6b
     "framer-motion": "^12.42.2",
     "lucide-react": "^1.25.0",
     "next": "16.2.10",
     "react": "19.2.4",
-<<<<<<< HEAD
     "react-dom": "19.2.4",
     "recharts": "^3.9.2"
-=======
-    "react-dom": "19.2.4"
->>>>>>> 22918897f8ce1373fca549a2a4ac670948499a6b
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -37,17 +27,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
-<<<<<<< HEAD
     "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "tailwindcss": "^4",
     "tsx": "^4.23.1",
-=======
-    "eslint": "^9",
-    "eslint-config-next": "16.2.10",
-    "tailwindcss": "^4",
->>>>>>> 22918897f8ce1373fca549a2a4ac670948499a6b
     "typescript": "^5"
   }
 }

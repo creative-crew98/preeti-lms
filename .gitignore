@@ -1,22 +1,5 @@
-<<<<<<< HEAD
 # dependencies
 /node_modules
-=======
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
->>>>>>> 22918897f8ce1373fca549a2a4ac670948499a6b
 
 # next.js
 /.next/
@@ -25,7 +8,6 @@
 # production
 /build
 
-<<<<<<< HEAD
 # env
 .env
 .env.local
@@ -36,24 +18,3 @@
 *.pem
 npm-debug.log*
 tsconfig.tsbuildinfo
-=======
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
->>>>>>> 22918897f8ce1373fca549a2a4ac670948499a6b
